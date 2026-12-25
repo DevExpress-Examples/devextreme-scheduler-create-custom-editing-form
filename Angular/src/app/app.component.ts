@@ -1,4 +1,4 @@
-import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ViewChild, signal } from '@angular/core';
 import notify from 'devextreme/ui/notify';
 import {
   DxButtonModule,
@@ -24,7 +24,6 @@ import { Data, EditData, Service } from './app.service';
     DxScrollViewModule,
     DxButtonModule,
   ],
-  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [Service],
 })
 export class AppComponent {
@@ -35,7 +34,7 @@ export class AppComponent {
 
   currentDate: Date = new Date(2015, 4, 25);
 
-  isCustomPopupVisible = false;
+  isCustomPopupVisible = signal(false);
 
   editAppointmentData: EditData = new EditData();
 
@@ -57,7 +56,7 @@ export class AppComponent {
     e.cancel = true;
     this.editAppointmentData = { ...e.appointmentData } as EditData;
     if (this.editAppointmentData.id) {
-      this.isCustomPopupVisible = true;
+      this.isCustomPopupVisible.set(true);
     }
   }
 
@@ -76,7 +75,7 @@ export class AppComponent {
         notify(`Selected seat ${this.editAppointmentData.seatRow}${this.editAppointmentData.seatNumber} for ${this.editAppointmentData.text}. Enjoy!`);
       }
     }
-    this.isCustomPopupVisible = false;
+    this.isCustomPopupVisible.set(false);
   }
 
   setSeatPrice(basePrice: number, row: string): number {
