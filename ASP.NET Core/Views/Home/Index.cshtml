@@ -108,7 +108,7 @@
 
             $("#movie-time").text(`${DevExpress.localization.formatDate(new Date(editAppointmentData.StartDate), "shortTime")} - ${DevExpress.localization.formatDate(new Date(editAppointmentData.EndDate), "shortTime")}`);
             $("#movie-image").attr("src", editAppointmentData.Image);
-            $("#price-view").text(calculatePrice(editAppointmentData.SeatRow, editAppointmentData.SeatNumber, editAppointmentData.price))
+            $("#price-view").text(calculatePrice(editAppointmentData.SeatRow, editAppointmentData.SeatNumber, editAppointmentData.Price))
 
             $("#row-view").dxSelectBox("instance").option("value", editAppointmentData.SeatRow);
             $("#number-view").dxSelectBox("instance").option("value", editAppointmentData.SeatNumber);
